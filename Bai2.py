@@ -31,6 +31,13 @@ orders = [
 @app.get("/orders/status/{status}")
 def get_orders_by_status(status: str):
     list_order = []
+    
+    list_status = ["pending", "paid", "cancelled"]
+    if status not in list_status:
+        return {
+            "message": "Trang thai khong hop le"
+        }
+    
     for order in orders:
         if order["status"] == status:
             list_order.append(order)
